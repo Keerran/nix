@@ -19,6 +19,7 @@
           clr = "clear";
           imcat = "wezterm imgcat";
           lj = "lazyjj";
+          lg = "lazygit";
           grep = "rg";
           df = "duf";
           du = "dust";

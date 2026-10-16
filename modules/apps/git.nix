@@ -48,6 +48,7 @@
 
     programs.lazygit = {
       enable = true;
+      enableNushellIntegration = false;
       settings = {
         git = {
           diffRenderers = [
