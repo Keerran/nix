@@ -6,7 +6,6 @@
         python313Packages.jupytext
         neovim
         nil
-        ty
         tree-sitter
         rust-analyzer
         fzf
