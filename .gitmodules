@@ -1,0 +1,4 @@
+[submodule "dotfiles/nvim"]
+	path = dotfiles/nvim
+	url = gh:Keerran/nvim
+	branch = v2
