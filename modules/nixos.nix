@@ -7,9 +7,7 @@
 {
   options.nixos = {
     modules = lib.mkOption {
-      type = lib.types.lazyAttrsOf (
-        lib.types.deferredModule
-      );
+      type = lib.types.lazyAttrsOf (lib.types.deferredModule);
     };
 
     configurations = lib.mkOption {
@@ -29,11 +27,14 @@
     };
   };
 
-  config.flake.nixosConfigurations = lib.mapAttrs (
-    name: { system, module }: inputs.nixpkgs.lib.nixosSystem {
-      system = system;
-      modules = [ module ];
-
-    }
-  ) config.nixos.configurations;
+  config.flake.nixosConfigurations =
+    config.nixos.configurations
+    |> lib.mapAttrs (
+      name:
+      { system, module }:
+      inputs.nixpkgs.lib.nixosSystem {
+        system = system;
+        modules = [ module ];
+      }
+    );
 }
