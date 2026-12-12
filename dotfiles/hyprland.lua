@@ -189,14 +189,22 @@ hl.window_rule({
     rounding    = 0,
 })
 
-hl.workspace_rule({ workspace = "special:comms", on_created_empty = "vesktop"})
+hl.on("workspace.created", function(ws)
+    if ws.name == "special:comms" and ws.is_empty then
+        hl.exec_cmd("vesktop", { workspace = "special:comms silent" })
+    end
+end)
 hl.window_rule({
     name  = "vesktop",
     match = { class = "vesktop" },
     workspace = "special:comms"
 })
 
-hl.workspace_rule({ workspace = "special:music", on_created_empty = "spotify"})
+hl.on("workspace.created", function(ws)
+    if ws.name == "special:music" and ws.is_empty then
+        hl.exec_cmd("spotify", { workspace = "special:music silent" })
+    end
+end)
 hl.window_rule({
     name  = "spotify",
     match = { class = "Spotify" },
